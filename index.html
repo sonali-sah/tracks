@@ -1,0 +1,1899 @@
+<?php
+// index.php — TrackMyBag (UI-upgraded DARK theme, SAME content + SAME images/sections)
+// Tip: If you don't need PHP, you can rename to .html and it will still work.
+?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>TrackMyBag — Airline-Verified Baggage Recovery</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Google font (optional but makes UI look premium) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Accent */
+    --brand:#6d7dff;     /* electric periwinkle */
+    --brand2:#22d3ee;    /* cyan */
+    --pink:#ff4fd8;
+    --green:#22c55e;
+    --amber:#f59e0b;
+
+    /* Dark surface */
+    --ink:#eaf0ff;
+    --muted:#aab6d6;
+    --muted2:#8ea0c7;
+
+    --paper:#0b1020;     /* page base */
+    --bg1:#070a14;
+
+    --line:rgba(234,240,255,.10);
+    --line2:rgba(234,240,255,.14);
+
+    --glass: rgba(15,22,44,.58);
+    --glass2: rgba(15,22,44,.72);
+    --glass3: rgba(10,14,28,.78);
+
+    --shadow: 0 18px 55px rgba(0,0,0,.45);
+    --shadow2: 0 40px 120px rgba(0,0,0,.55);
+    --shadow3: 0 10px 28px rgba(0,0,0,.42);
+
+    --radius: 22px;
+    --radius2: 30px;
+  }
+
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 700px at 12% -12%, rgba(109,125,255,.32), transparent 62%),
+      radial-gradient(1200px 700px at 98% 0%, rgba(34,211,238,.18), transparent 62%),
+      radial-gradient(900px 520px at 55% 20%, rgba(255,79,216,.10), transparent 58%),
+      radial-gradient(900px 520px at 60% 100%, rgba(34,197,94,.08), transparent 58%),
+      linear-gradient(180deg, #050713, #070a14 30%, #0b1020 85%, #070a14);
+    overflow-x:hidden;
+  }
+
+  /* animated mesh aura */
+  body::before, body::after{
+    content:"";
+    position:fixed;
+    inset:-25%;
+    pointer-events:none;
+    z-index:-1;
+    filter: blur(26px);
+    opacity:.85;
+    transform: translateZ(0);
+  }
+  body::before{
+    background:
+      radial-gradient(circle at 18% 25%, rgba(109,125,255,.20), transparent 46%),
+      radial-gradient(circle at 78% 30%, rgba(34,211,238,.18), transparent 46%),
+      radial-gradient(circle at 35% 78%, rgba(255,79,216,.12), transparent 52%),
+      radial-gradient(circle at 78% 82%, rgba(34,197,94,.10), transparent 55%);
+    animation: floatAura 16s ease-in-out infinite;
+  }
+  body::after{
+    background:
+      radial-gradient(circle at 55% 20%, rgba(255,255,255,.08), transparent 44%),
+      radial-gradient(circle at 45% 70%, rgba(255,255,255,.06), transparent 48%);
+    opacity:.45;
+    animation: floatAura2 22s ease-in-out infinite;
+  }
+  @keyframes floatAura{
+    0%,100%{ transform: translate3d(0,0,0) scale(1); }
+    50%{ transform: translate3d(2.2%, -1.7%, 0) scale(1.06); }
+  }
+  @keyframes floatAura2{
+    0%,100%{ transform: translate3d(0,0,0) scale(1.02); }
+    50%{ transform: translate3d(-1.4%, 2%, 0) scale(1.08); }
+  }
+
+  /* ---------- NAV ---------- */
+  .nav-blur{
+    background: rgba(8,12,26,.62);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(234,240,255,.10);
+    box-shadow: 0 12px 44px rgba(0,0,0,.45);
+  }
+  .navbar-brand span:last-child{
+    font-weight: 950;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .brandMark{
+    width:44px;height:44px;border-radius: 16px;
+    display:grid;place-items:center;
+    color:#061022;
+    background: linear-gradient(135deg, rgba(109,125,255,1), rgba(34,211,238,1));
+    box-shadow: 0 18px 52px rgba(109,125,255,.22);
+    position:relative;
+    overflow:hidden;
+  }
+  .brandMark::after{
+    content:"";
+    position:absolute; inset:-60%;
+    background:
+      radial-gradient(circle at 28% 30%, rgba(255,255,255,.45), transparent 54%),
+      radial-gradient(circle at 70% 70%, rgba(255,255,255,.16), transparent 55%);
+    transform: rotate(25deg);
+  }
+
+  .navbar .nav-link{
+    font-weight: 950;
+    opacity:.86;
+    color: rgba(234,240,255,.92) !important;
+    position:relative;
+    letter-spacing: -0.01em;
+  }
+  .navbar .nav-link:hover{ opacity:1; }
+  .navbar .nav-link::after{
+    content:"";
+    position:absolute;
+    left: 10px;
+    bottom: 6px;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--brand), var(--brand2), var(--pink));
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+  .navbar .nav-link:hover::after{ width: calc(100% - 20px); }
+
+  .navbar-toggler{
+    border-color: rgba(234,240,255,.16) !important;
+  }
+  .navbar-toggler-icon{
+    filter: invert(1) opacity(.9);
+  }
+
+  .btn-brand{
+    border:0;
+    color:#061022;
+    font-weight: 950;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(109,125,255,1), rgba(34,211,238,1));
+    box-shadow: 0 22px 70px rgba(109,125,255,.18);
+    position:relative;
+    overflow:hidden;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn-brand::after{
+    content:"";
+    position:absolute;
+    inset:-40%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.30), transparent 52%);
+    transform: translateX(-28%) rotate(15deg);
+    opacity:.55;
+  }
+  .btn-brand:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 34px 100px rgba(109,125,255,.24);
+    filter: saturate(1.06);
+  }
+  .btn-brand:active{ transform: translateY(0px) scale(.99); }
+
+  .btn-ghost{
+    border-radius:999px;
+    border: 1px solid rgba(234,240,255,.16);
+    font-weight: 950;
+    color: rgba(234,240,255,.92);
+    background: rgba(12,16,34,.62);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .btn-ghost:hover{
+    transform: translateY(-1px);
+    background: rgba(34,211,238,.10);
+    border-color: rgba(34,211,238,.26);
+    color: var(--brand2);
+    box-shadow: 0 20px 60px rgba(0,0,0,.48);
+  }
+
+  /* ---------- GLOBAL SECTIONS ---------- */
+  .section{ padding: 88px 0; }
+  .anchor{ scroll-margin-top: 92px; }
+
+  .section-title{
+    font-weight: 980;
+    letter-spacing: -0.05em;
+    line-height:1.06;
+    color: var(--ink);
+  }
+  .sub{
+    color: var(--muted);
+    font-weight: 820;
+    max-width: 980px;
+  }
+
+  .pill{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(12,16,34,.62);
+    border: 1px solid rgba(234,240,255,.14);
+    font-weight: 950;
+    color: rgba(234,240,255,.92);
+    box-shadow: 0 16px 50px rgba(0,0,0,.35);
+    backdrop-filter: blur(14px);
+  }
+
+  .divider-soft{
+    height:1px;
+    background: linear-gradient(90deg, transparent, rgba(234,240,255,.18), transparent);
+    margin: 22px 0;
+  }
+
+  /* Inputs */
+  .form-control, .form-select, textarea{
+    background: rgba(10,14,28,.65) !important;
+    border: 1px solid rgba(234,240,255,.14) !important;
+    color: rgba(234,240,255,.92) !important;
+    box-shadow: none !important;
+  }
+  .form-control::placeholder, textarea::placeholder{
+    color: rgba(170,182,214,.72) !important;
+    font-weight: 800;
+  }
+  .form-label{ color: rgba(234,240,255,.88); }
+  .text-muted{ color: rgba(170,182,214,.86) !important; }
+
+  /* ---------- PREMIUM CARDS ---------- */
+  .cardx{
+    background: var(--glass2);
+    border: 1px solid rgba(234,240,255,.12);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, filter .22s ease;
+    position:relative;
+  }
+  .cardx::before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(700px 320px at 15% 10%, rgba(109,125,255,.18), transparent 60%),
+      radial-gradient(620px 300px at 85% 20%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(520px 260px at 65% 90%, rgba(255,79,216,.10), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,.06), transparent 45%);
+    opacity:.40;
+    transition: opacity .25s ease;
+    pointer-events:none;
+  }
+  .cardx:hover{
+    transform: translateY(-7px);
+    box-shadow: var(--shadow2);
+    border-color: rgba(34,211,238,.22);
+    filter: saturate(1.05);
+  }
+  .cardx:hover::before{ opacity:.70; }
+  .cardx > *{ position:relative; }
+
+  .iconBox{
+    width:52px;height:52px;border-radius: 18px;
+    display:grid;place-items:center;
+    background: linear-gradient(135deg, rgba(109,125,255,.18), rgba(34,211,238,.12));
+    border: 1px solid rgba(34,211,238,.22);
+    color: var(--brand2);
+    flex:0 0 auto;
+    box-shadow: 0 16px 44px rgba(34,211,238,.10);
+  }
+  .cardx h5{ font-weight: 980; letter-spacing:-.02em; color: rgba(234,240,255,.95); }
+  .cardx p{ color: var(--muted); font-weight: 820; margin:0; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 124px 0 72px;
+    position:relative;
+  }
+  .heroWrap{
+    border-radius: var(--radius2);
+    overflow:hidden;
+    border: 1px solid rgba(234,240,255,.12);
+    background:
+      radial-gradient(1100px 520px at 12% 25%, rgba(109,125,255,.20), transparent 60%),
+      radial-gradient(980px 480px at 92% 18%, rgba(34,211,238,.12), transparent 58%),
+      radial-gradient(720px 380px at 55% 95%, rgba(255,79,216,.10), transparent 62%),
+      linear-gradient(180deg, rgba(10,14,28,.78), rgba(10,14,28,.68));
+    box-shadow: var(--shadow2);
+    position:relative;
+  }
+  .heroWrap::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 30% 0%, rgba(255,255,255,.08), transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(255,255,255,.06), transparent 55%);
+    pointer-events:none;
+  }
+  .heroInner{ position:relative; padding: 28px; }
+  @media (min-width:992px){ .heroInner{ padding: 56px; } }
+
+  .hero h1{
+    font-weight: 1000;
+    letter-spacing:-.05em;
+    line-height:1.03;
+    color: rgba(234,240,255,.98);
+  }
+  .heroLead{
+    color: var(--muted);
+    font-weight: 840;
+    font-size: 1.12rem;
+  }
+
+  .heroInput{
+    background: rgba(10,14,28,.72) !important;
+    border: 1px solid rgba(234,240,255,.16) !important;
+    border-radius: 16px;
+    padding: 14px 14px;
+    font-weight: 900;
+    transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .heroInput:focus{
+    border-color: rgba(34,211,238,.38) !important;
+    box-shadow: 0 0 0 .25rem rgba(34,211,238,.12) !important;
+    transform: translateY(-1px);
+  }
+
+  .hint{
+    color: rgba(170,182,214,.90);
+    font-weight: 900;
+    display:flex; gap:10px; align-items:center;
+  }
+
+  /* Quick Track panel (right) */
+  .quickPanel{
+    border-radius: 26px;
+    border: 1px solid rgba(234,240,255,.12);
+    background: rgba(10,14,28,.72);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 90px rgba(0,0,0,.55);
+    overflow:hidden;
+    position:relative;
+  }
+  .quickPanel::before{
+    content:"";
+    position:absolute; inset:-2px;
+    background: radial-gradient(900px 360px at 20% 0%, rgba(109,125,255,.16), transparent 55%),
+                radial-gradient(760px 360px at 90% 15%, rgba(255,79,216,.10), transparent 60%),
+                radial-gradient(760px 360px at 55% 85%, rgba(34,211,238,.10), transparent 62%);
+    opacity:.55;
+    pointer-events:none;
+  }
+  .quickTop{
+    padding: 16px 18px;
+    background: linear-gradient(135deg, rgba(109,125,255,.16), rgba(34,211,238,.12), rgba(255,79,216,.10));
+    border-bottom: 1px solid rgba(234,240,255,.10);
+    font-weight: 1000;
+    display:flex; align-items:center; justify-content:space-between;
+    position:relative;
+    color: rgba(234,240,255,.95);
+  }
+  .quickBody{ padding: 16px 18px; position:relative; }
+
+  .metric{
+    border-radius: 18px;
+    padding: 14px;
+    border: 1px solid rgba(234,240,255,.12);
+    background: rgba(10,14,28,.65);
+    height:100%;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    box-shadow: var(--shadow3);
+  }
+  .metric:hover{
+    transform: translateY(-5px);
+    border-color: rgba(34,211,238,.22);
+    box-shadow: 0 28px 110px rgba(0,0,0,.60);
+  }
+  .metric .num{ font-weight: 1000; font-size: 1.62rem; letter-spacing:-.02em; color: rgba(234,240,255,.95); }
+  .metric .lbl{ color: rgba(170,182,214,.86); font-weight: 1000; }
+
+  .statusChip{
+    border-radius: 999px;
+    padding: 9px 12px;
+    border: 1px solid rgba(234,240,255,.12);
+    background: rgba(10,14,28,.62);
+    font-weight: 1000;
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 10px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45);
+    color: rgba(234,240,255,.92);
+  }
+  .statusChip:hover{
+    transform: translateY(-4px);
+    border-color: rgba(34,211,238,.22);
+    box-shadow: 0 26px 92px rgba(0,0,0,.62);
+  }
+
+  .dot{ width:10px;height:10px;border-radius:99px; background:#44507a; }
+  .dot.blue{ background: var(--brand); box-shadow: 0 10px 22px rgba(109,125,255,.18); }
+  .dot.purple{ background: #a78bfa; box-shadow: 0 10px 22px rgba(167,139,250,.16); }
+  .dot.green{ background: var(--green); box-shadow: 0 10px 22px rgba(34,197,94,.14); }
+  .dot.amber{ background: var(--amber); box-shadow: 0 10px 22px rgba(245,158,11,.16); }
+
+  /* Image blocks */
+  .imgHero{
+    border-radius: 22px;
+    border: 1px solid rgba(234,240,255,.12);
+    overflow:hidden;
+    position:relative;
+    background: rgba(10,14,28,.55);
+    box-shadow: 0 26px 100px rgba(0,0,0,.55);
+  }
+  .imgHero img{
+    width:100%;
+    height: 280px;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform .65s ease, filter .65s ease;
+    filter: saturate(1.08) contrast(1.08) brightness(.92);
+  }
+  .imgHero:hover img{
+    transform: scale(1.12);
+    filter: saturate(1.14) contrast(1.10) brightness(.90);
+  }
+  .imgOverlay{
+    position:absolute; inset:auto 14px 14px 14px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(10,14,28,.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(234,240,255,.12);
+    box-shadow: 0 18px 70px rgba(0,0,0,.60);
+    font-weight: 1000;
+    display:flex; align-items:center; gap:10px;
+    color: rgba(234,240,255,.92);
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .logoStrip{
+    display:flex; flex-wrap:wrap; gap:10px;
+    justify-content:center;
+    opacity:.98;
+  }
+  .logoPill{
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(12,16,34,.62);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(234,240,255,.12);
+    font-weight: 1000;
+    color: rgba(234,240,255,.90);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    box-shadow: 0 16px 56px rgba(0,0,0,.40);
+  }
+  .logoPill:hover{
+    transform: translateY(-4px);
+    border-color: rgba(34,211,238,.22);
+    box-shadow: 0 30px 120px rgba(0,0,0,.58);
+  }
+
+  /* ---------- TRACK PAGE / TIMELINE ---------- */
+  .timelineWrap{
+    background: rgba(10,14,28,.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(234,240,255,.12);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .tDot{
+    width: 12px; height: 12px; border-radius:99px;
+    background:#44507a;
+    display:inline-block;
+  }
+  .tDot.done{ background: var(--brand2); box-shadow: 0 10px 22px rgba(34,211,238,.16); }
+
+  /* ---------- FAQ ---------- */
+  .faqBox{
+    border-radius: 28px;
+    overflow:hidden;
+    border: 1px solid rgba(234,240,255,.12);
+    background: rgba(10,14,28,.76);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+  .hotline{
+    background: linear-gradient(135deg, rgba(109,125,255,.16), rgba(34,211,238,.12), rgba(255,79,216,.10));
+    border-bottom: 1px solid rgba(234,240,255,.10);
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .ctaBig{
+    border-radius: 30px;
+    border: 1px solid rgba(234,240,255,.12);
+    background:
+      radial-gradient(760px 360px at 20% 10%, rgba(109,125,255,.18), transparent 62%),
+      radial-gradient(700px 340px at 90% 20%, rgba(34,211,238,.12), transparent 62%),
+      radial-gradient(620px 320px at 60% 90%, rgba(255,79,216,.10), transparent 62%),
+      rgba(10,14,28,.72);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow2);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:
+      radial-gradient(900px 420px at 20% 0%, rgba(109,125,255,.18), transparent 55%),
+      radial-gradient(900px 420px at 80% 10%, rgba(34,211,238,.12), transparent 55%),
+      radial-gradient(900px 420px at 60% 90%, rgba(255,79,216,.12), transparent 55%),
+      linear-gradient(180deg, #050713, #03040b);
+    color: rgba(234,240,255,.88);
+    border-top: 1px solid rgba(234,240,255,.10);
+  }
+  footer a{ color: rgba(234,240,255,.78); text-decoration:none; font-weight: 900; }
+  footer a:hover{ color:#fff; }
+  .fLine{ border-top:1px solid rgba(234,240,255,.10); }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(16px);
+    transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform;
+  }
+  .reveal.show{ opacity:1; transform: translateY(0); }
+
+  /* helpers */
+  .badge-soft{
+    background: rgba(34,211,238,.12) !important;
+    border: 1px solid rgba(34,211,238,.24);
+    color: rgba(234,240,255,.92) !important;
+    font-weight: 1000;
+  }
+
+  /* Premium accordions */
+  .accordion-button{
+    font-weight: 1000;
+    border-radius: 18px !important;
+    transition: background .2s ease, transform .2s ease;
+    background: rgba(10,14,28,.70) !important;
+    color: rgba(234,240,255,.92) !important;
+    border: 1px solid rgba(234,240,255,.12) !important;
+  }
+  .accordion-button::after{ filter: invert(1) opacity(.9); }
+  .accordion-button:hover{ transform: translateY(-1px); }
+  .accordion-item{ border: 0; margin-bottom: 10px; background: transparent; }
+  .accordion-button:not(.collapsed){
+    color: rgba(234,240,255,.95) !important;
+    background: rgba(34,211,238,.10) !important;
+    box-shadow: none;
+    border: 1px solid rgba(34,211,238,.20) !important;
+  }
+  .accordion-button:focus{ box-shadow: 0 0 0 .25rem rgba(34,211,238,.12) !important; }
+  .accordion-body{
+    background: rgba(10,14,28,.75);
+    border: 1px solid rgba(234,240,255,.12);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    font-weight: 820;
+    color: rgba(170,182,214,.92);
+  }
+
+  /* Links in dark */
+  a{ color: var(--brand2); }
+  a:hover{ color: rgba(34,211,238,.95); }
+
+  /* Mobile spacing tune */
+  @media (max-width: 575px){
+    .hero{ padding: 96px 0 54px; }
+    .section{ padding: 72px 0; }
+    .hero h1{ font-size: 2.05rem; }
+    .navbar .nav-link::after{ bottom: 4px; }
+  }
+
+  /* Accessibility: reduce motion */
+  @media (prefers-reduced-motion: reduce){
+    body::before, body::after{ animation:none; }
+    .imgHero img{ transition:none; }
+    .reveal{ transition:none; }
+    .btn-brand, .btn-ghost, .cardx, .metric, .statusChip, .logoPill{ transition:none; }
+  }
+</style>
+</head>
+
+<body id="top">
+
+<!-- 1️⃣ HEADER (Sticky Navigation) -->
+<nav class="navbar navbar-expand-lg nav-blur sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
+      <span class="brandMark"><i class="bi bi-bag-check-fill position-relative" style="z-index:1"></i></span>
+      <span>TrackMyBag</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto me-3 gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#track">Track Bag</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#airlines">Airlines</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="d-flex gap-2">
+        <a class="btn btn-ghost px-3 py-2" href="#track"><i class="bi bi-radar me-1"></i>Track Bag</a>
+        <a class="btn btn-brand px-3 py-2" href="#login"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- 2️⃣ HOME PAGE -->
+
+<!-- 🔹 SECTION 1: HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="heroWrap reveal">
+      <div class="heroInner">
+        <div class="row align-items-center g-4">
+
+          <!-- Left -->
+          <div class="col-lg-7">
+            <span class="pill mb-3">
+              <i class="bi bi-shield-check text-primary"></i>
+              Airline-verified baggage recovery
+            </span>
+
+            <h1 class="display-5 mb-3">Lost or Delayed Baggage? Track &amp; Get It Delivered.</h1>
+            <p class="heroLead mb-4">
+              Real-time baggage tracking and doorstep delivery for airline mishandled bags.
+            </p>
+
+            <div class="row g-2">
+              <div class="col-12 col-md-8">
+                <label class="form-label fw-bold">Bag Tag / PIR / PNR</label>
+                <input class="form-control heroInput" placeholder="e.g. 1012 or AI123456 or PIR-DEL-88991">
+                <div class="mt-2 hint">
+                  <i class="bi bi-lock-fill text-primary"></i>
+                  <span>Secure tracking — airline-verified data only.</span>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 d-grid gap-2">
+                <a class="btn btn-brand py-2" href="#track">Track My Bag <i class="bi bi-arrow-right-short"></i></a>
+                <a class="btn btn-ghost py-2" href="#report">Report Missing Bag</a>
+              </div>
+            </div>
+
+            <div class="divider-soft"></div>
+
+            <!-- KPI mini strip -->
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="metric">
+                  <div class="lbl">Avg. locate time</div>
+                  <div class="num">6.2 hrs</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="metric">
+                  <div class="lbl">Delivery SLA</div>
+                  <div class="num">24–48h</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="metric">
+                  <div class="lbl">Automation rate</div>
+                  <div class="num">72%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <span class="pill"><i class="bi bi-chat-dots text-primary"></i> WhatsApp updates</span>
+              <span class="pill"><i class="bi bi-truck text-primary"></i> Doorstep delivery</span>
+              <span class="pill"><i class="bi bi-file-earmark-check text-primary"></i> Digital PoD</span>
+            </div>
+          </div>
+
+          <!-- Right -->
+          <div class="col-lg-5">
+            <div class="quickPanel">
+              <div class="quickTop">
+                <span><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Quick Track</span>
+                <span class="badge rounded-pill badge-soft px-3 py-2">Live</span>
+              </div>
+
+              <div class="quickBody">
+
+                <!-- Replace SVG with a real premium hero photo (still safe placeholder) -->
+                <div class="imgHero mb-3">
+                  <img
+                    alt="Airport baggage tracking and delivery"
+                    src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1400&q=80"
+                    loading="lazy"
+                  />
+                  <div class="imgOverlay">
+                    <i class="bi bi-geo-alt-fill text-primary"></i>
+                    <span>Airport → Tracking → Home Delivery</span>
+                  </div>
+                </div>
+
+                <div class="mb-2 text-muted fw-semibold">
+                  Order ID / Booking / Report ID
+                </div>
+                <input class="form-control heroInput mb-3" placeholder="e.g. AI123456 or PIR-DEL-88991">
+
+                <div class="d-grid gap-2">
+                  <div class="statusChip"><span class="d-flex align-items-center gap-2"><span class="dot amber"></span>Delayed</span><strong>142</strong></div>
+                  <div class="statusChip"><span class="d-flex align-items-center gap-2"><span class="dot purple"></span>Missing</span><strong>37</strong></div>
+                  <div class="statusChip"><span class="d-flex align-items-center gap-2"><span class="dot green"></span>Found</span><strong>58</strong></div>
+                  <div class="statusChip"><span class="d-flex align-items-center gap-2"><span class="dot blue"></span>Out for delivery</span><strong>21</strong></div>
+                </div>
+
+                <div class="mt-3 small text-muted fw-semibold">
+                  <i class="bi bi-shield-lock me-1"></i> Only verified milestones shown — no guesswork.
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 🔹 SECTION 2: TRUST & SCALE -->
+<section class="section pt-0 anchor" id="trust">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Trust &amp; scale</h2>
+      <p class="sub mx-auto">Credibility counters and partner highlights to build confidence instantly.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-6 col-lg-3 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="text-muted fw-bold">Bags Tracked</div>
+              <div class="display-6 fw-bold">1.2M+</div>
+            </div>
+            <div class="iconBox"><i class="bi bi-bag-check fs-5"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="text-muted fw-bold">Avg Recovery Time</div>
+              <div class="display-6 fw-bold">6.2h</div>
+            </div>
+            <div class="iconBox"><i class="bi bi-clock-history fs-5"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="text-muted fw-bold">Airlines Supported</div>
+              <div class="display-6 fw-bold">35+</div>
+            </div>
+            <div class="iconBox"><i class="bi bi-airplane-engines fs-5"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="text-muted fw-bold">Successful Deliveries</div>
+              <div class="display-6 fw-bold">980K+</div>
+            </div>
+            <div class="iconBox"><i class="bi bi-house-check fs-5"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 logoStrip reveal">
+      <span class="logoPill"><i class="bi bi-building me-2"></i>Airline Partners</span>
+      <span class="logoPill"><i class="bi bi-geo-alt me-2"></i>Airport Stations</span>
+      <span class="logoPill"><i class="bi bi-truck me-2"></i>Courier Network</span>
+      <span class="logoPill"><i class="bi bi-shield-check me-2"></i>Security</span>
+      <span class="logoPill"><i class="bi bi-chat-dots me-2"></i>Comms APIs</span>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 SECTION 3: HOW IT WORKS -->
+<section class="section anchor" id="how">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">How it works</h2>
+      <p class="sub mx-auto">Simple, clear steps — fewer calls, faster closure.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-clipboard-check fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Report / Track Bag</h5>
+              <p>Track using Bag Tag / PIR / PNR with verified timeline.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-shield-check fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Airline Confirms Status</h5>
+              <p>Airline ops validate updates — secure and auditable.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-calendar2-check fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Address &amp; Delivery Scheduled</h5>
+              <p>Secure link to verify address and choose delivery slot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-house-check fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Bag Delivered Safely</h5>
+              <p>Courier handoff, live tracking and digital proof of delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ops feature cards -->
+    <div class="text-center mt-5 mb-4 reveal">
+      <h3 class="section-title" style="font-size:1.9rem;">Everything needed to resolve baggage issues — fast</h3>
+      <p class="sub mx-auto">Built for airline stations, OCC and ground handlers. Secure, auditable, automation-first.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-stopwatch fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">PIR creation in 90 seconds</h5>
+              <p>Guided forms with IATA codes, descriptors, photo attach and multilingual receipts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-search fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Smart tracing &amp; matching</h5>
+              <p>Search by PIR, tag no., PNR or passenger name with fuzzy matching &amp; duplicate control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-bell fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Auto passenger updates</h5>
+              <p>SMS / Email / WhatsApp alerts with secure links and CSAT capture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-truck fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Pickup &amp; doorstep delivery</h5>
+              <p>Integrated courier workflows, digital PoD, geofencing and delivery slot scheduling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-speedometer2 fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">SLA analytics &amp; insights</h5>
+              <p>Live dashboards for locate/delivery times, station performance &amp; cost visibility.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-shield-lock fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Enterprise-grade security</h5>
+              <p>SSO (Azure/Google), RBAC, audit logs and encryption in transit &amp; at rest.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🔹 SECTION 4: FOR PASSENGERS -->
+<section class="section pt-0 anchor" id="passengers">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="fw-bold fs-5">For passengers</div>
+            <span class="badge rounded-pill badge-soft px-3 py-2"><i class="bi bi-emoji-smile me-1"></i>Reassurance</span>
+          </div>
+
+          <div class="mt-3 imgHero">
+            <img
+              alt="Passenger receiving bag at doorstep"
+              src="https://images.unsplash.com/photo-1520975958225-9d67f20f4399?auto=format&fit=crop&w=1400&q=80"
+              loading="lazy"
+              style="height:300px"
+            />
+            <div class="imgOverlay">
+              <i class="bi bi-house-check-fill text-primary"></i>
+              <span>Delivered to your doorstep</span>
+            </div>
+          </div>
+
+          <div class="mt-3 small text-muted fw-semibold">
+            <i class="bi bi-info-circle me-1"></i> Replace this with your own real delivery photo later (same aspect works).
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <h2 class="section-title mb-2">Emotional reassurance + full transparency</h2>
+        <p class="sub mb-3">Passengers get a clear timeline, proactive messages and doorstep delivery without airport revisits.</p>
+
+        <ul class="list-unstyled d-grid gap-2 mb-4">
+          <li class="d-flex gap-2"><i class="bi bi-check2-circle text-primary"></i><span class="fw-semibold">Real-time bag status updates</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-check2-circle text-primary"></i><span class="fw-semibold">SMS / WhatsApp notifications</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-check2-circle text-primary"></i><span class="fw-semibold">Doorstep delivery</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-check2-circle text-primary"></i><span class="fw-semibold">No airport revisits</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-check2-circle text-primary"></i><span class="fw-semibold">Transparent tracking timeline</span></li>
+        </ul>
+
+        <a class="btn btn-brand px-4 py-2" href="#track">Track Your Bag Now <i class="bi bi-arrow-right-short"></i></a>
+        <a class="btn btn-ghost px-4 py-2 ms-2" href="#faq">Read FAQs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 SECTION 5: FOR AIRLINES & GROUND HANDLERS -->
+<section class="section anchor" id="airlines">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 reveal">
+        <h2 class="section-title mb-2">For airlines &amp; ground handlers</h2>
+        <p class="sub mb-4">
+          A single ops console for PIRs, tracing, passenger comms, courier dispatch and SLA visibility.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-grid-1x2 fs-5"></i></div>
+                <div><h5 class="mb-1">Airline dashboard</h5><p>Unified station + shift overview.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-file-earmark-text fs-5"></i></div>
+                <div><h5 class="mb-1">PIR management</h5><p>Fast intake, audit trails, receipts.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-speedometer2 fs-5"></i></div>
+                <div><h5 class="mb-1">SLA tracking</h5><p>Locate/delivery KPIs by station.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-truck fs-5"></i></div>
+                <div><h5 class="mb-1">Courier integration</h5><p>Dispatch, slots, PoD, geofencing.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-bell fs-5"></i></div>
+                <div><h5 class="mb-1">Auto notifications</h5><p>Secure links cut call volume.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="cardx p-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="iconBox"><i class="bi bi-bar-chart-line fs-5"></i></div>
+                <div><h5 class="mb-1">Analytics &amp; reports</h5><p>Cost and performance visibility.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-brand px-4 py-2 mt-4" href="#demo">Request Demo <i class="bi bi-arrow-right-short"></i></a>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="fw-bold fs-5">Ops Dashboard Preview</div>
+            <span class="badge rounded-pill badge-soft px-3 py-2"><i class="bi bi-shield-lock me-1"></i>Verified</span>
+          </div>
+
+          <div class="mt-3 imgHero">
+            <img
+              alt="Operations dashboard style preview"
+              src="images/1.webp"
+              loading="lazy"
+              style="height:320px"
+            />
+            <div class="imgOverlay">
+              <i class="bi bi-speedometer2 text-primary"></i>
+              <span>Real-time SLA board</span>
+            </div>
+          </div>
+
+          <div class="mt-3 small text-muted fw-semibold">
+            <i class="bi bi-lightning me-1"></i> This is a placeholder “dashboard mood” image — swap with your product screenshot later.
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 SECTION 6: TECHNOLOGY & INTEGRATIONS -->
+<section class="section pt-0 anchor" id="integrations">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">Technology &amp; integrations</h2>
+      <p class="sub mx-auto">Serious product credibility for airlines and partners.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-diagram-3 fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">WorldTracer / Baggage systems</h5>
+              <p>Approved integrations to sync case status and matches.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-truck-front fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Courier partners</h5>
+              <p>Dispatch + PoD + geofencing + delivery slot scheduling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-chat-dots fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">SMS / WhatsApp APIs</h5>
+              <p>Secure links, automatic updates and CSAT capture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-shield-lock fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Secure data handling</h5>
+              <p>RBAC, audit logs, encryption in transit and at rest.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🔹 SECTION 7: WHY TRACKMYBAG? -->
+<section class="section pt-0 anchor" id="why">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">Why TrackMyBag?</h2>
+      <p class="sub mx-auto">Clear differentiation that improves ops and passenger satisfaction.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-lightning-charge fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Faster resolution</h5>
+              <p>Shorter locate time with guided workflows and automation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-people fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Reduced airport crowding</h5>
+              <p>Fewer desk revisits and less passenger queue pressure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-emoji-smile fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Improved satisfaction</h5>
+              <p>Proactive updates and transparent timelines improve CSAT.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-cash-coin fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Lower airline costs</h5>
+              <p>Reduced calls, fewer escalations, faster closure rates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-eye fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">End-to-end visibility</h5>
+              <p>Status → dispatch → PoD → CSAT in one secure console.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-shield-check fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Verified + secure</h5>
+              <p>Airline-verified data only with RBAC and audit logs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 3️⃣ TRACK YOUR BAG PAGE (in-page) -->
+<section class="section anchor" id="track" style="background: linear-gradient(180deg, rgba(0,0,0,0), rgba(109,125,255,.10), rgba(34,211,238,.06), rgba(255,79,216,.05));">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Track your bag</h2>
+      <p class="sub mx-auto">Main passenger action page — large input + timeline + ETA + support.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-7 reveal">
+        <div class="timelineWrap">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label class="form-label fw-bold">PNR / Bag Tag / PIR</label>
+              <input class="form-control form-control-lg heroInput" placeholder="e.g. AI123456 or PIR-DEL-88991">
+              <div class="hint mt-2"><i class="bi bi-lock-fill text-primary"></i><span>Verified status only.</span></div>
+            </div>
+            <div class="col-md-4 d-grid gap-2">
+              <button class="btn btn-brand btn-lg">Track Now <i class="bi bi-arrow-right-short"></i></button>
+              <a href="#report" class="btn btn-ghost btn-lg">Report Missing Bag</a>
+            </div>
+          </div>
+
+          <div class="divider-soft"></div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h5 class="mb-0 fw-bold">Status Timeline</h5>
+            <span class="badge rounded-pill badge-soft px-3 py-2"><i class="bi bi-clock-history me-1"></i>Delivery ETA: 24–48h</span>
+          </div>
+
+          <div class="row g-3 text-center">
+            <div class="col-4 col-md-2"><span class="tDot done"></span><div class="fw-bold mt-2">Reported</div><div class="text-muted fw-semibold">PIR</div></div>
+            <div class="col-4 col-md-2"><span class="tDot done"></span><div class="fw-bold mt-2">Located</div><div class="text-muted fw-semibold">Match</div></div>
+            <div class="col-4 col-md-2"><span class="tDot done"></span><div class="fw-bold mt-2">In Transit</div><div class="text-muted fw-semibold">Move</div></div>
+            <div class="col-4 col-md-2"><span class="tDot"></span><div class="fw-bold mt-2">Out for Delivery</div><div class="text-muted fw-semibold">Courier</div></div>
+            <div class="col-4 col-md-2"><span class="tDot"></span><div class="fw-bold mt-2">Delivered</div><div class="text-muted fw-semibold">PoD</div></div>
+            <div class="col-4 col-md-2"><span class="tDot"></span><div class="fw-bold mt-2">Closed</div><div class="text-muted fw-semibold">CSAT</div></div>
+          </div>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <div class="cardx p-3">
+                <div class="fw-bold"><i class="bi bi-geo-alt me-2 text-primary"></i>Last known station</div>
+                <div class="text-muted fw-semibold">DEL — Baggage Services</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="cardx p-3">
+                <div class="fw-bold"><i class="bi bi-truck me-2 text-primary"></i>Delivery status</div>
+                <div class="text-muted fw-semibold">Awaiting address verification (secure link sent)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-ghost px-3 py-2" href="mailto:ops@trackmybag.com"><i class="bi bi-headset me-1"></i>Contact support</a>
+            <button class="btn btn-ghost px-3 py-2"><i class="bi bi-share me-1"></i>Share tracking link</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal" id="report">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2">Report Missing Bag</h5>
+          <p class="text-muted fw-semibold">
+            If you haven’t filed a PIR yet, please visit the airline baggage desk at the airport to create a verified report.
+          </p>
+
+          <div class="imgHero mb-3">
+            <img
+              alt="Airport baggage service counter"
+              src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1400&q=80"
+              loading="lazy"
+              style="height:210px"
+            />
+            <div class="imgOverlay">
+              <i class="bi bi-clipboard-check text-primary"></i>
+              <span>Create PIR at baggage desk</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-4" style="background: rgba(245,158,11,.10); border:1px solid rgba(245,158,11,.28); color: rgba(234,240,255,.92);">
+            <strong>Tip:</strong> Keep boarding pass + baggage tag ready for faster PIR creation.
+          </div>
+
+          <div class="divider-soft"></div>
+
+          <h6 class="fw-bold mb-2">24×7 Ops Hotline</h6>
+          <div class="text-muted fw-semibold">
+            <i class="bi bi-envelope me-2 text-primary"></i>ops@trackmybag.com<br/>
+            <i class="bi bi-telephone me-2 text-primary"></i>+91-XXXXXXXXXX
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4️⃣ HOW IT WORKS PAGE (Detailed) -->
+<section class="section anchor" id="how-detailed">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">How it works (detailed)</h2>
+      <p class="sub mx-auto">Two columns: Passenger flow + Airline flow. Visual flow style included.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h4 class="fw-bold mb-2"><i class="bi bi-person-check me-2 text-primary"></i>Passenger Flow</h4>
+          <p class="text-muted fw-semibold">Report → Track → Confirm Address → Delivery</p>
+
+          <div class="d-grid gap-3 mt-3">
+            <div class="cardx p-3"><strong>1. Report / Track</strong><div class="text-muted fw-semibold">Use PIR / Bag Tag / PNR to begin.</div></div>
+            <div class="cardx p-3"><strong>2. Trace &amp; match</strong><div class="text-muted fw-semibold">Verified updates and timeline visibility.</div></div>
+            <div class="cardx p-3"><strong>3. Notify &amp; verify</strong><div class="text-muted fw-semibold">Secure link to confirm address and delivery slot.</div></div>
+            <div class="cardx p-3"><strong>4. Deliver &amp; close</strong><div class="text-muted fw-semibold">Doorstep delivery + digital PoD + CSAT.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h4 class="fw-bold mb-2"><i class="bi bi-building-check me-2 text-primary"></i>Airline Flow</h4>
+          <p class="text-muted fw-semibold">PIR entry → System match → Auto alerts → Delivery dispatch</p>
+
+          <div class="d-grid gap-3 mt-3">
+            <div class="cardx p-3"><strong>1. Log PIR</strong><div class="text-muted fw-semibold">Scan boarding pass, capture descriptors & photos; print/email receipt.</div></div>
+            <div class="cardx p-3"><strong>2. Trace &amp; match</strong><div class="text-muted fw-semibold">Search inventories, cross-match found bags, auto de-duplicate.</div></div>
+            <div class="cardx p-3"><strong>3. Notify &amp; verify</strong><div class="text-muted fw-semibold">Secure link to passenger for address verification & delivery slot.</div></div>
+            <div class="cardx p-3"><strong>4. Deliver &amp; close</strong><div class="text-muted fw-semibold">Courier handoff, live tracking, digital PoD and CSAT request.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-lg-12 reveal">
+        <div class="cardx p-4">
+          <h4 class="fw-bold mb-2">From report to doorstep — on one track</h4>
+          <p class="text-muted fw-semibold mb-3">A guided pipeline keeps agents fast and passengers informed. No tool switching.</p>
+
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+              <div class="cardx p-3 h-100"><h5 class="mb-1">Real-time SLA board</h5><p>Track each KPI by station and shift.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cardx p-3 h-100"><h5 class="mb-1">Photo evidence</h5><p>Attach images at intake; reduce disputes.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cardx p-3 h-100"><h5 class="mb-1">Multilingual experience</h5><p>Passenger comms in 12+ languages with auto locale detection.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cardx p-3 h-100"><h5 class="mb-1">Compensation workflows</h5><p>Policy-based approvals, e-vouchers and audit trails.</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 5️⃣ SOLUTIONS PAGE -->
+<section class="section anchor" id="solutions">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Solutions</h2>
+      <p class="sub mx-auto">Cards with “Learn More” as requested.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-0 h-100">
+          <div class="imgHero" style="border-radius:22px 22px 0 0; border:0; box-shadow:none;">
+            <img alt="Courier delivery workflow" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:220px">
+          </div>
+          <div class="p-4">
+            <div class="d-flex gap-3">
+              <div class="iconBox"><i class="bi bi-truck fs-5"></i></div>
+              <div>
+                <h5 class="mb-1">Mishandled baggage delivery</h5>
+                <p class="mb-3">End-to-end delivery orchestration with PoD and slots.</p>
+                <a class="btn btn-ghost" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-0 h-100">
+          <div class="imgHero" style="border-radius:22px 22px 0 0; border:0; box-shadow:none;">
+            <img alt="Tracking technology" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:220px">
+          </div>
+          <div class="p-4">
+            <div class="d-flex gap-3">
+              <div class="iconBox"><i class="bi bi-radar fs-5"></i></div>
+              <div>
+                <h5 class="mb-1">Delayed baggage tracking</h5>
+                <p class="mb-3">Verified timeline + proactive comms reduce calls.</p>
+                <a class="btn btn-ghost" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-0 h-100">
+          <div class="imgHero" style="border-radius:22px 22px 0 0; border:0; box-shadow:none;">
+            <img alt="Airport luggage area" src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:220px">
+          </div>
+          <div class="p-4">
+            <div class="d-flex gap-3">
+              <div class="iconBox"><i class="bi bi-search fs-5"></i></div>
+              <div>
+                <h5 class="mb-1">Lost baggage recovery</h5>
+                <p class="mb-3">Smart matching across stations and inventories.</p>
+                <a class="btn btn-ghost" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-0 h-100">
+          <div class="imgHero" style="border-radius:22px 22px 0 0; border:0; box-shadow:none;">
+            <img alt="Home delivery" src="https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:220px">
+          </div>
+          <div class="p-4">
+            <div class="d-flex gap-3">
+              <div class="iconBox"><i class="bi bi-house-check fs-5"></i></div>
+              <div>
+                <h5 class="mb-1">Airport-to-home delivery</h5>
+                <p class="mb-3">Address verification and delivery slot scheduling.</p>
+                <a class="btn btn-ghost" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="cardx p-0 h-100">
+          <div class="imgHero" style="border-radius:22px 22px 0 0; border:0; box-shadow:none;">
+            <img alt="International travel and baggage" src="https://images.unsplash.com/photo-1502920917128-1aa500764b2b?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:220px">
+          </div>
+          <div class="p-4">
+            <div class="d-flex gap-3">
+              <div class="iconBox"><i class="bi bi-globe2 fs-5"></i></div>
+              <div>
+                <h5 class="mb-1">International baggage handling</h5>
+                <p class="mb-3">Multi-station coordination with SLA visibility.</p>
+                <a class="btn btn-ghost" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" id="demo">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex gap-3">
+            <div class="iconBox"><i class="bi bi-stars fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Request a demo</h5>
+              <p class="mb-3">See TrackMyBag in your station workflow.</p>
+              <a class="btn btn-brand px-3 py-2" href="#airlines-demo">Request Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 6️⃣ AIRLINES / PARTNERS PAGE -->
+<section class="section anchor" id="airlines-demo">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Airlines &amp; partners</h2>
+      <p class="sub mx-auto">Challenges → How we help → KPIs → demo request form.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2">Challenges airlines face</h5>
+          <ul class="text-muted fw-semibold mb-0">
+            <li>High call volumes and repeated follow-ups</li>
+            <li>Manual station handoffs across shifts</li>
+            <li>Limited delivery visibility and PoD disputes</li>
+            <li>Duplicate PIRs and inconsistent records</li>
+            <li>SLA misses without station dashboards</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2">How TrackMyBag helps</h5>
+          <ul class="text-muted fw-semibold mb-0">
+            <li>Unified platform for log, trace, notify and deliver</li>
+            <li>Auto passenger updates (SMS/Email/WhatsApp)</li>
+            <li>Courier workflows with PoD and geofencing</li>
+            <li>Live SLA board and analytics by station</li>
+            <li>SSO + RBAC + audit logs + encryption</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+      <div class="col-md-3 reveal"><div class="cardx p-4"><div class="text-muted fw-bold">Handle time</div><div class="display-6 fw-bold">-40%</div></div></div>
+      <div class="col-md-3 reveal"><div class="cardx p-4"><div class="text-muted fw-bold">Delivery SLA</div><div class="display-6 fw-bold">24–48h</div></div></div>
+      <div class="col-md-3 reveal"><div class="cardx p-4"><div class="text-muted fw-bold">Automation</div><div class="display-6 fw-bold">72%</div></div></div>
+      <div class="col-md-3 reveal"><div class="cardx p-4"><div class="text-muted fw-bold">Avg locate</div><div class="display-6 fw-bold">6.2h</div></div></div>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2">Dashboard screenshots</h5>
+          <div class="imgHero">
+            <img alt="Placeholder dashboard screenshot area" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80" loading="lazy" style="height:250px">
+            <div class="imgOverlay"><i class="bi bi-window text-primary"></i><span>Replace with your screenshot</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2">Demo request form</h5>
+          <p class="text-muted fw-semibold">Tell us your stations and integration needs.</p>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Name</label>
+              <input class="form-control" placeholder="Your name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Company</label>
+              <input class="form-control" placeholder="Airline / Ground Handler">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Email</label>
+              <input class="form-control" placeholder="work@email.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Phone</label>
+              <input class="form-control" placeholder="+91-XXXXXXXXXX">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Message</label>
+              <textarea class="form-control" rows="3" placeholder="Stations, volume, systems (WorldTracer), courier partners, SLA goals..."></textarea>
+            </div>
+            <div class="col-12 d-grid">
+              <button class="btn btn-brand py-2">Submit Demo Request</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section pt-0 anchor" id="testimonials">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Fewer calls. Happier passengers.</h2>
+      <p class="sub mx-auto">TrackMyBag shortens locate time, automates delivery and improves CSAT.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex align-items-start gap-3">
+            <div class="iconBox"><i class="bi bi-quote fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">Station Manager, DEL</h5>
+              <div class="text-muted fw-semibold mb-2">Major Indian Carrier</div>
+              <p>“Locate-and-notify workflow cut our handle time by 40%. Delivery scheduling alone saved dozens of calls per case.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4 h-100">
+          <div class="d-flex align-items-start gap-3">
+            <div class="iconBox"><i class="bi bi-quote fs-5"></i></div>
+            <div>
+              <h5 class="mb-1">OCC Lead, BOM</h5>
+              <div class="text-muted fw-semibold mb-2">International Airline</div>
+              <p>“The SLA dashboard gives a single pane of glass. Escalations are fewer and we close loops quicker.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🔹 SECTION 8: FAQ -->
+<section class="section anchor" id="faq">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="sub mx-auto">Quick answers on setup, data and security.</p>
+    </div>
+
+    <div class="faqBox reveal">
+      <div class="hotline p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="fw-bold fs-5"><i class="bi bi-headset me-2 text-primary"></i>24×7 Ops Hotline</div>
+          <div class="text-muted fw-semibold">ops@trackmybag.com • +91-XXXXXXXXXX</div>
+        </div>
+      </div>
+
+      <div class="p-3 p-md-4">
+        <div class="accordion" id="faqAcc">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                How do I track my bag?
+              </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+              <div class="accordion-body">
+                Enter your <strong>PIR / Bag Tag / PNR</strong> on the Track page. You will see a verified timeline with delivery ETA and milestones.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                What is PIR / Bag Tag / PNR?
+              </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">
+                <strong>PIR</strong> is the Property Irregularity Report filed at the airport. <strong>Bag Tag</strong> is on your baggage label.
+                <strong>PNR</strong> is your booking record. Any of these can be used.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                How long does delivery take?
+              </button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">
+                Typical delivery is <strong>24–48 hours</strong> after bag is located (varies by station/city and courier service).
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+                Is my data safe?
+              </button>
+            </h2>
+            <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">
+                Yes — RBAC, audit logs, encrypted transport/storage, and SSO options for airlines. Passengers see only verified milestones.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">
+                Who delivers the baggage?
+              </button>
+            </h2>
+            <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+              <div class="accordion-body">
+                Delivery is handled via integrated courier partners or airline-arranged delivery based on station policy, including digital Proof of Delivery.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+          <div class="text-muted fw-semibold">Still need help?</div>
+          <a class="btn btn-brand px-4 py-2" href="#contact">Contact Support <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 SECTION 9: FINAL CTA -->
+<section class="section pt-0 anchor" id="final">
+  <div class="container reveal">
+    <div class="ctaBig p-4 p-lg-5">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-2">Your Bag Is Tracked. Your Peace of Mind Delivered.</h2>
+          <p class="sub mb-0">Track now with Bag Tag / PIR / PNR, or login for airline operations dashboard.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a class="btn btn-brand px-4 py-2" href="#track">Track My Bag</a>
+          <a class="btn btn-ghost px-4 py-2" href="#login">Airline Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7️⃣ LOGIN PAGE (Split view) -->
+<section class="section anchor" id="login">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="section-title">Login</h2>
+      <p class="sub mx-auto">Passenger tracking login + Airline/Ops dashboard login.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2"><i class="bi bi-person me-2 text-primary"></i>Passenger Tracking Login</h5>
+          <p class="text-muted fw-semibold">Optional login to save cases and get faster updates.</p>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Email / Phone</label>
+            <input class="form-control" placeholder="you@email.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Password</label>
+            <input type="password" class="form-control" placeholder="••••••••">
+          </div>
+
+          <button class="btn btn-brand w-100 py-2">Login</button>
+          <div class="text-center mt-3 text-muted fw-semibold">
+            Or track without login — <a href="#track" class="fw-bold text-decoration-none">Track Bag</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="cardx p-4">
+          <h5 class="fw-bold mb-2"><i class="bi bi-building me-2 text-primary"></i>Airline / Ops Dashboard Login</h5>
+          <p class="text-muted fw-semibold">SSO supported (Azure/Google) + RBAC.</p>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Work Email</label>
+            <input class="form-control" placeholder="name@airline.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Password</label>
+            <input type="password" class="form-control" placeholder="••••••••">
+          </div>
+
+          <button class="btn btn-brand w-100 py-2">Login to Ops</button>
+
+          <div class="d-grid gap-2 mt-3">
+            <button class="btn btn-ghost py-2"><i class="bi bi-microsoft me-2"></i>Continue with Azure SSO</button>
+            <button class="btn btn-ghost py-2"><i class="bi bi-google me-2"></i>Continue with Google SSO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-5 anchor" id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="brandMark" style="width:44px;height:44px;"><i class="bi bi-bag-check-fill position-relative" style="z-index:1"></i></span>
+          <div class="fs-5 fw-bold">TrackMyBag</div>
+        </div>
+        <p class="mb-3" style="color: rgba(234,240,255,.72); font-weight:700;">
+          Unified baggage recovery platform to log, trace and deliver mishandled bags faster.
+        </p>
+        <div style="color: rgba(234,240,255,.70); font-weight:700;">
+          Built for faster baggage recovery, worldwide
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="fw-bold mb-2">Product</div>
+        <div class="d-grid gap-2">
+          <a href="#how">Features</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#how-detailed">How it works</a>
+          <a href="#login">Ops Login</a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="fw-bold mb-2">Company</div>
+        <div class="d-grid gap-2">
+          <a href="#airlines-demo">Airlines</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#faq">FAQ</a>
+          <a href="#top">About Us</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="fw-bold mb-2">Contact</div>
+        <div class="d-grid gap-2">
+          <a href="mailto:ops@trackmybag.com"><i class="bi bi-envelope me-2"></i>ops@trackmybag.com</a>
+          <a href="tel:+91XXXXXXXXXX"><i class="bi bi-telephone me-2"></i>+91-XXXXXXXXXX</a>
+          <div class="d-flex gap-3 mt-2">
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fLine mt-4 pt-3 pb-4 d-flex flex-wrap justify-content-between gap-2">
+      <div style="color: rgba(234,240,255,.65); font-weight:700;">© 2026 TrackMyBag. All rights reserved.</div>
+      <div class="d-flex gap-3">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll reveal -->
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); }
+    })
+  }, { threshold: 0.12 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
